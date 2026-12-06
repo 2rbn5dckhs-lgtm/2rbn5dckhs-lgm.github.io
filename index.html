@@ -5,7 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Разбор состава косметики</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+  * { margin: 0; padding: 0; box-sizing: border-box;.clear-btn {
+  margin-top: 10px;
+  background: #ffffff;
+  color: #c26a87;
+  border: 1.5px solid #f0cdd8;
+}
+.clear-btn:hover {
+  box-shadow: 0 6px 18px rgba(201, 138, 158, 0.2);
+  background: #fdf3f5;
+}
+ }
   body {
     font-family: 'Segoe UI', -apple-system, sans-serif;
     background: #fdf3f5;
@@ -126,7 +136,8 @@
   <div class="card">
     <textarea id="comp" placeholder="Например: Aqua, Glycerin, Niacinamide, Phenoxyethanol, Parfum"></textarea>
     <button class="btn" onclick="analyze()">Разобрать состав</button>
-    <div id="result" class="result"></div>
+    <div id="result" class="result"><button class="btn clear-btn" onclick="clearAll()">Очистить</button>
+</div>
   </div>
 
   <footer>Исследовательский проект · Оценки основаны на базе CosIng и отчётах CIR</footer>
@@ -185,7 +196,11 @@ const INGREDIENTS = {
 };
 // >>> КОНЕЦ СПИСКА ИНГРЕДИЕНТОВ <<<
 
-function analyze() {
+function analyze() function clearAll() {
+  document.getElementById("comp").value = "";
+  document.getElementById("result").innerHTML = "";
+}
+ {
   const raw = document.getElementById("comp").value.toLowerCase();
   const tokens = raw.split(/[,;]+|\(/).map(t => t.replace(/[).\d%]+/g, "").trim()).filter(t => t.length > 1);
   let cards = "", found = 0, sum = 0;
