@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Разбор состава косметики</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', -apple-system, sans-serif;
+    background: #fdf3f5;
+    color: #4a3a3e;
+    min-height: 100vh;
+    padding: 40px 16px;
+  }
+  .container { max-width: 720px; margin: 0 auto; }
+
+  header { text-align: center; margin-bottom: 32px; }
+  .logo {
+    display: inline-block;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #c98a9e;
+    border: 1px solid #f0cdd8;
+    border-radius: 20px;
+    padding: 6px 18px;
+    margin-bottom: 18px;
+  }
+  h1 { font-size: 30px; font-weight: 300; color: #3d2b30; letter-spacing: 0.5px; }
+  h1 b { font-weight: 600; color: #c26a87; }
+  .subtitle { margin-top: 10px; font-size: 15px; color: #9c8288; line-height: 1.5; }
+
+  .card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 0 10px 40px rgba(201, 138, 158, 0.12);
+  }
+  textarea {
+    width: 100%;
+    min-height: 96px;
+    padding: 14px 16px;
+    font-size: 15px;
+    font-family: inherit;
+    color: #4a3a3e;
+    background: #fdf3f5;
+    border: 1.5px solid #f3dbe3;
+    border-radius: 12px;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s;
+  }
+  textarea:focus { border-color: #d99bb2; }
+  textarea::placeholder { color: #c4a8b1; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    margin-top: 14px;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(135deg, #d98aa6, #c26a87);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(194, 106, 135, 0.35); }
+  .btn:active { transform: translateY(0); }
+
+  .result { margin-top: 26px; }
+  .verdict {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 600;
+    color: #3d2b30;
+    margin-bottom: 18px;
+  }
+
+  .item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: #fdf8fa;
+    border: 1px solid #f6e4ea;
+    border-radius: 14px;
+    margin-bottom: 10px;
+  }
+  .badge {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .badge.good  { background: #7fc29a; }
+  .badge.mid   { background: #e0b16a; }
+  .badge.bad   { background: #d98a8a; }
+  .badge.none  { background: #d9c8cd; font-size: 11px; }
+  .item h3 { font-size: 15px; font-weight: 600; color: #3d2b30; }
+  .item .func { font-size: 12.5px; color: #c26a87; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .item .note { font-size: 14px; color: #8a7178; margin-top: 5px; line-height: 1.45; }
+
+  footer { text-align: center; margin-top: 30px; font-size: 12.5px; color: #bfa6ad; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <div class="logo">Анализатор</div>
+    <h1>Что внутри твоей <b>косметики</b>?</h1>
+    <p class="subtitle">Вставь состав с упаковки — я разберу каждый ингредиент<br>и оценю его безопасность по шкале от 1 до 10</p>
+  </header>
+
+  <div class="card">
+    <textarea id="comp" placeholder="Например: Aqua, Glycerin, Niacinamide, Phenoxyethanol, Parfum"></textarea>
+    <button class="btn" onclick="analyze()">Разобрать состав</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <footer>Исследовательский проект · Оценки основаны на базе CosIng и отчётах CIR</footer>
+
+</div>
+
+<script>
+// >>> НАЧАЛО СПИСКА ИНГРЕДИЕНТОВ — редактируй только эту часть <<<
+const INGREDIENTS = {
+  "aqua": {func:"Растворитель", score:10, note:"Вода — безопасная основа состава."},
+  "glycerin": {func:"Увлажнитель", score:9, note:"Удерживает влагу в коже, подходит всем."},
+  "niacinamide": {func:"Актив (выравнивание тона, себум)", score:9, note:"Эффективен в концентрации 2–5%."},
+  "panthenol": {func:"Увлажнение, заживление", score:9, note:"Успокаивает кожу, безопасен."},
+  "sodium hyaluronate": {func:"Увлажнитель", score:9, note:"Гиалуронат натрия: удерживает влагу."},
+  "cetearyl alcohol": {func:"Эмульгатор, загуститель", score:8, note:"Жирный спирт, не сушит кожу."},
+  "glyceryl stearate": {func:"Эмульгатор", score:8, note:"Смягчает, стабилизирует текстуру."},
+  "cocamidopropyl betaine": {func:"Мягкий ПАВ", score:8, note:"Мягкое очищающее вещество."},
+  "tocopherol": {func:"Антиоксидант (витамин E)", score:8, note:"Защищает масла от окисления."},
+  "citric acid": {func:"Регулятор кислотности", score:8, note:"В малых дозах безопасен."},
+  "phenoxyethanol": {func:"Консервант", score:6, note:"Разрешён в ЕС до 1%; может слегка раздражать."},
+  "dimethicone": {func:"Силикон (сглаживание)", score:6, note:"Не вреден, но может «утяжелять» кожу."},
+  "isopropyl myristate": {func:"Смягчитель", score:5, note:"Может способствовать закупорке пор."},
+  "parfum": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
+  "fragrance": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
+  "sodium lauryl sulfate": {func:"ПАВ (очистка)", score:3, note:"Агрессивный сульфат: сушит и раздражает кожу."},
+  "sodium laureth sulfate": {func:"ПАВ (очистка)", score:4, note:"Может пересушивать и раздражать кожу."},
+  "alcohol denat": {func:"Растворитель", score:4, note:"Спирт в начале состава сушит кожу."},
+  "methylparaben": {func:"Консервант", score:5, note:"Спорный парабен; допустим в малых дозах."},
+  "propylene glycol": {func:"Увлажнитель, проводник", score:6, note:"Обычно безопасен, но редко вызывает раздражение."}
+};
+// >>> КОНЕЦ СПИСКА ИНГРЕДИЕНТОВ <<<
+
+function analyze() {
+  const raw = document.getElementById("comp").value.toLowerCase();
+  const tokens = raw.split(/[,;]+|\(/).map(t => t.replace(/[).\d%]+/g, "").trim()).filter(t => t.length > 1);
+  let cards = "", found = 0, sum = 0;
+
+  tokens.forEach(token => {
+    let hit = null;
+    for (const key in INGREDIENTS) {
+      if (token.includes(key) || key.includes(token)) { hit = [key, INGREDIENTS[key]]; break; }
+    }
+    if (hit) {
+      const [, d] = hit; found++; sum += d.score;
+      const cls = d.score >= 8 ? "good" : d.score >= 5 ? "mid" : "bad";
+      cards += `<div class="item">
+        <div class="badge ${cls}">${d.score}</div>
+        <div>
+          <h3>${token}</h3>
+          <div class="func">${d.func}</div>
+          <div class="note">${d.note}</div>
+        </div>
+      </div>`;
+    } else {
+      cards += `<div class="item">
+        <div class="badge none">?</div>
+        <div>
+          <h3>${token}</h3>
+          <div class="func">нет в базе</div>
+          <div class="note">Этот ингредиент пока не добавлен в базу проекта.</div>
+        </div>
+      </div>`;
+    }
+  });
+
+  const verdict = found
+    ? `<p class="verdict">Средняя оценка состава: ${(sum / found).toFixed(1)} / 10</p>`
+    : `<p class="verdict">Ничего не распознано. Введите состав через запятую.</p>`;
+
+  document.getElementById("result").innerHTML = verdict + cards;
+}
+</script>
+
+</body>
+</html>
