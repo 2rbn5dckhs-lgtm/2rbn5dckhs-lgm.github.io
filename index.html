@@ -5,17 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Разбор состава косметики</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box;.clear-btn {
-  margin-top: 10px;
-  background: #ffffff;
-  color: #c26a87;
-  border: 1.5px solid #f0cdd8;
-}
-.clear-btn:hover {
-  box-shadow: 0 6px 18px rgba(201, 138, 158, 0.2);
-  background: #fdf3f5;
-}
- }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Segoe UI', -apple-system, sans-serif;
     background: #fdf3f5;
@@ -82,6 +72,17 @@
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(194, 106, 135, 0.35); }
   .btn:active { transform: translateY(0); }
 
+  .clear-btn {
+    margin-top: 10px;
+    background: #ffffff;
+    color: #c26a87;
+    border: 1.5px solid #f0cdd8;
+  }
+  .clear-btn:hover {
+    box-shadow: 0 6px 18px rgba(201, 138, 158, 0.2);
+    background: #fdf3f5;
+  }
+
   .result { margin-top: 26px; }
   .verdict {
     text-align: center;
@@ -121,6 +122,14 @@
   .item .func { font-size: 12.5px; color: #c26a87; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
   .item .note { font-size: 14px; color: #8a7178; margin-top: 5px; line-height: 1.45; }
 
+  .disclaimer {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 12px;
+    color: #bfa6ad;
+    line-height: 1.5;
+  }
+
   footer { text-align: center; margin-top: 30px; font-size: 12.5px; color: #bfa6ad; line-height: 1.6; }
 </style>
 </head>
@@ -136,8 +145,9 @@
   <div class="card">
     <textarea id="comp" placeholder="Например: Aqua, Glycerin, Niacinamide, Phenoxyethanol, Parfum"></textarea>
     <button class="btn" onclick="analyze()">Разобрать состав</button>
-    <div id="result" class="result"><button class="btn clear-btn" onclick="clearAll()">Очистить</button>
-</div>
+    <button class="btn clear-btn" onclick="clearAll()">Очистить</button>
+    <div id="result" class="result"></div>
+    <p class="disclaimer">Не является медицинской консультацией. Оценки носят справочный характер.</p>
   </div>
 
   <footer>Исследовательский проект · Оценки основаны на базе CosIng и отчётах CIR</footer>
@@ -148,59 +158,48 @@
 // >>> НАЧАЛО СПИСКА ИНГРЕДИЕНТОВ — редактируй только эту часть <<<
 const INGREDIENTS = {
   "aqua": {func:"Растворитель", score:10, note:"Вода — безопасная основа состава."},
-  "glycerin": {func:"Увлажнитель", score:9, note:"Удерживает влагу в коже, подходит всем."},
+  "deionized water": {func:"Растворитель", score:10, note:"Очищенная вода — нейтральная основа состава."},
+  "glycerin": {func:"Увлажнитель", score:9, note:"Один из лучших увлажнителей, притягивает воду в кожу, подходит всем."},
   "niacinamide": {func:"Актив (выравнивание тона, себум)", score:9, note:"Эффективен в концентрации 2–5%."},
   "panthenol": {func:"Увлажнение, заживление", score:9, note:"Успокаивает кожу, безопасен."},
   "sodium hyaluronate": {func:"Увлажнитель", score:9, note:"Гиалуронат натрия: удерживает влагу."},
-  "cetearyl alcohol": {func:"Эмульгатор, загуститель", score:8, note:"Жирный спирт, не сушит кожу."},
-  "glyceryl stearate": {func:"Эмульгатор", score:8, note:"Смягчает, стабилизирует текстуру."},
-  "cocamidopropyl betaine": {func:"Мягкий ПАВ", score:8, note:"Мягкое очищающее вещество."},
-  "tocopherol": {func:"Антиоксидант (витамин E)", score:8, note:"Защищает масла от окисления."},
-  "citric acid": {func:"Регулятор кислотности", score:8, note:"В малых дозах безопасен."},
-  "phenoxyethanol": {func:"Консервант", score:6, note:"Разрешён в ЕС до 1%; может слегка раздражать."},
-  "dimethicone": {func:"Силикон (сглаживание)", score:6, note:"Не вреден, но может «утяжелять» кожу."},
-  "isopropyl myristate": {func:"Смягчитель", score:5, note:"Может способствовать закупорке пор."},
-  "parfum": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
-  "fragrance": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
-  "sodium lauryl sulfate": {func:"ПАВ (очистка)", score:3, note:"Агрессивный сульфат: сушит и раздражает кожу."},
-  "sodium laureth sulfate": {func:"ПАВ (очистка)", score:4, note:"Может пересушивать и раздражать кожу."},
-  "alcohol denat": {func:"Растворитель", score:4, note:"Спирт в начале состава сушит кожу."},
-  "methylparaben": {func:"Консервант", score:5, note:"Спорный парабен; допустим в малых дозах."},
-  "propylene glycol": {func:"Увлажнитель, проводник", score:6, note:"Обычно безопасен, но редко вызывает раздражение."},  "deionized water": {func:"Растворитель", score:10, note:"Очищенная вода — нейтральная основа состава."},
-  "aqua": {func:"Растворитель", score:10, note:"Вода — безопасная основа состава."},
-  "dianthus caryophyllus flower extract": {func:"Экстракт гвоздики", score:8, note:"Успокаивает кожу, обладает антиоксидантными свойствами."},
-  "sodium hyaluronate": {func:"Увлажнитель", score:9, note:"Гиалуронат натрия: удерживает влагу."},
-  "hexylene glycol": {func:"Растворитель, увлажнитель", score:7, note:"Помогает компонентам проникать в кожу, обычно безопасен."},
   "glucose": {func:"Увлажнитель", score:9, note:"Простой сахар, мягко удерживает влагу."},
   "fructose": {func:"Увлажнитель", score:9, note:"Натуральный сахар, смягчает и удерживает влагу."},
   "sucrose": {func:"Увлажнитель", score:9, note:"Сахароза, смягчает кожу, безопасна."},
-  "hydrolyzed collagen": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской коллаген работает на поверхности кожи, повышает упругость."},
-  "glycerin": {func:"Увлажнитель", score:9, note:"Один из лучших увлажнителей, подходит всем."},
-  "urea": {func:"Увлажнитель, кератолитик", score:8, note:"Удерживает влагу, мягко отшелушивает ороговевшие клетки."},
-  "squalane": {func:"Эмолент", score:10, note:"Сквалан близок к кожному себуму, не забивает поры."},
-  "phenoxyethanol": {func:"Консервант", score:6, note:"Разрешён в ЕС до 1%; может слегка раздражать чувствительную кожу."},
-  "caprylyl glycol": {func:"Увлажнитель, мягкий консервант", score:8, note:"Усиливает защиту от бактерий, обычно безопасен."},
-  "hydrolyzed elastin": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской эластин улучшает эластичность кожи."},
   "calendula officinalis flower oil": {func:"Масло календулы", score:9, note:"Снимает покраснения, успокаивает, ускоряет заживление."},
-  "nasturtium officinale extract": {func:"Экстракт водяного кресса", score:8, note:"Богат антиоксидантами, защищает кожу."},
-  "isopropyl myristate": {func:"Смягчитель", score:5, note:"Может способствовать закупорке пор."},
-  "chlorphenesin": {func:"Консервант", score:6, note:"Защищает от бактерий и грибков, в редких случаях раздражает."},
-  "hydrolyzed soy protein": {func:"Увлажнитель, укрепление барьера", score:8, note:"Соевый протеин поддерживает защитный барьер кожи."},
   "azulene": {func:"Успокаивающий актив", score:9, note:"Из ромашки: снимает раздражение и покраснение."},
+  "tocopheryl acetate": {func:"Витамин Е, антиоксидант", score:9, note:"Защищает кожу от окислительного стресса."},
+  "tocopherol": {func:"Антиоксидант (витамин E)", score:8, note:"Защищает масла от окисления."},
+  "squalane": {func:"Эмолент", score:10, note:"Сквалан близок к кожному себуму, не забивает поры."},
+  "cetearyl alcohol": {func:"Эмульгатор, загуститель", score:8, note:"Жирный спирт, не сушит кожу."},
+  "glyceryl stearate": {func:"Эмульгатор", score:8, note:"Смягчает, стабилизирует текстуру."},
+  "cocamidopropyl betaine": {func:"Мягкий ПАВ", score:8, note:"Мягкое очищающее вещество."},
+  "citric acid": {func:"Регулятор кислотности", score:8, note:"В малых дозах безопасен."},
+  "caprylyl glycol": {func:"Увлажнитель, мягкий консервант", score:8, note:"Усиливает защиту от бактерий, обычно безопасен."},
+  "dianthus caryophyllus flower extract": {func:"Экстракт гвоздики", score:8, note:"Успокаивает кожу, обладает антиоксидантными свойствами."},
+  "urea": {func:"Увлажнитель, кератолитик", score:8, note:"Удерживает влагу, мягко отшелушивает ороговевшие клетки."},
+  "nasturtium officinale extract": {func:"Экстракт водяного кресса", score:8, note:"Богат антиоксидантами, защищает кожу."},
+  "hydrolyzed soy protein": {func:"Увлажнитель, укрепление барьера", score:8, note:"Соевый протеин поддерживает защитный барьер кожи."},
+  "hydrolyzed collagen": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской коллаген работает на поверхности кожи, повышает упругость."},
+  "hydrolyzed elastin": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской эластин улучшает эластичность кожи."},
+  "hexylene glycol": {func:"Растворитель, увлажнитель", score:7, note:"Помогает компонентам проникать в кожу, обычно безопасен."},
+  "retinyl palmitate": {func:"Витамин А (ретиноид)", score:7, note:"Стимулирует обновление клеток; требует защиты от солнца."},
+  "phenoxyethanol": {func:"Консервант", score:6, note:"Разрешён в ЕС до 1%; может слегка раздражать чувствительную кожу."},
+  "dimethicone": {func:"Силикон (сглаживание)", score:6, note:"Не вреден, но может «утяжелять» кожу."},
+  "propylene glycol": {func:"Увлажнитель, проводник", score:6, note:"Обычно безопасен, но редко вызывает раздражение."},
+  "chlorphenesin": {func:"Консервант", score:6, note:"Защищает от бактерий и грибков, в редких случаях раздражает."},
+  "isopropyl myristate": {func:"Смягчитель", score:5, note:"Может способствовать закупорке пор."},
+  "methylparaben": {func:"Консервант", score:5, note:"Спорный парабен; допустим в малых дозах."},
+  "triethanolamine": {func:"Регулятор кислотности", score:5, note:"В высоких концентрациях может раздражать кожу."},
   "parfum": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
   "fragrance": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
-  "triethanolamine": {func:"Регулятор кислотности", score:5, note:"В высоких концентрациях может раздражать кожу."},
-  "retinyl palmitate": {func:"Витамин А (ретиноид)", score:7, note:"Стимулирует обновление клеток; требует защиты от солнца."},
-  "tocopheryl acetate": {func:"Витамин Е, антиоксидант", score:9, note:"Защищает кожу от окислительного стресса."}
-
+  "sodium laureth sulfate": {func:"ПАВ (очистка)", score:4, note:"Может пересушивать и раздражать кожу."},
+  "alcohol denat": {func:"Растворитель", score:4, note:"Спирт в начале состава сушит кожу."},
+  "sodium lauryl sulfate": {func:"ПАВ (очистка)", score:3, note:"Агрессивный сульфат: сушит и раздражает кожу."}
 };
 // >>> КОНЕЦ СПИСКА ИНГРЕДИЕНТОВ <<<
 
-function analyze() function clearAll() {
-  document.getElementById("comp").value = "";
-  document.getElementById("result").innerHTML = "";
-}
- {
+function analyze() {
   const raw = document.getElementById("comp").value.toLowerCase();
   const tokens = raw.split(/[,;]+|\(/).map(t => t.replace(/[).\d%]+/g, "").trim()).filter(t => t.length > 1);
   let cards = "", found = 0, sum = 0;
@@ -238,6 +237,11 @@ function analyze() function clearAll() {
     : `<p class="verdict">Ничего не распознано. Введите состав через запятую.</p>`;
 
   document.getElementById("result").innerHTML = verdict + cards;
+}
+
+function clearAll() {
+  document.getElementById("comp").value = "";
+  document.getElementById("result").innerHTML = "";
 }
 </script>
 
