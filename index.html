@@ -3,104 +3,167 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Разбор состава косметики</title>
+<title>INCI Bloom — Что внутри твоей косметики?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
+
   body {
-    font-family: 'Segoe UI', -apple-system, sans-serif;
-    background: #fdf3f5;
-    color: #4a3a3e;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    color: #5c4a5e;
     min-height: 100vh;
-    padding: 40px 16px;
+    background: #f9ecdc;
+    position: relative;
+    overflow-x: hidden;
   }
-  .container { max-width: 720px; margin: 0 auto; }
 
-  header { text-align: center; margin-bottom: 32px; }
-  .logo {
-    display: inline-block;
-    font-size: 13px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #c98a9e;
-    border: 1px solid #f0cdd8;
-    border-radius: 20px;
-    padding: 6px 18px;
-    margin-bottom: 18px;
+  /* ── Декоративный фон: лавовые волны и капли ── */
+  .bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(160deg, #f9ecdc 0%, #f6e6d8 45%, #f2e0d6 100%);
   }
-  h1 { font-size: 30px; font-weight: 300; color: #3d2b30; letter-spacing: 0.5px; }
-  h1 b { font-weight: 600; color: #c26a87; }
-  .subtitle { margin-top: 10px; font-size: 15px; color: #9c8288; line-height: 1.5; }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(2px);
+    opacity: .55;
+  }
+  .blob-1 { width: 420px; height: 620px; top: -220px; left: -180px;
+    background: radial-gradient(circle at 30% 60%, #e6d3ee, #d9bfe4 70%, transparent 75%);
+    transform: rotate(-25deg); }
+  .blob-2 { width: 380px; height: 560px; top: 8%; right: -200px;
+    background: radial-gradient(circle at 60% 40%, #efdbf0, #dcc2e2 70%, transparent 75%);
+    transform: rotate(20deg); }
+  .blob-3 { width: 320px; height: 480px; bottom: -160px; left: -120px;
+    background: radial-gradient(circle at 50% 30%, #ecd9ea, #d9c0dd 70%, transparent 75%); }
+  .blob-4 { width: 260px; height: 420px; bottom: -80px; right: -80px;
+    background: radial-gradient(circle at 40% 30%, #e8d4ec, #d4b9d9 70%, transparent 75%);
+    transform: rotate(15deg); }
+  .drop {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, rgba(255,255,255,.95), rgba(240,220,240,.55) 55%, rgba(215,185,220,.35));
+    box-shadow: inset -4px -6px 12px rgba(180,150,190,.25), 0 6px 18px rgba(190,160,200,.25);
+  }
+  .drop-1 { width: 74px; height: 74px; top: 17%; right: 8%; }
+  .drop-2 { width: 38px; height: 38px; top: 34%; left: 7%; }
+  .drop-3 { width: 130px; height: 150px; bottom: 26%; left: -40px; border-radius: 60% 70% 65% 75%; opacity: .8; }
 
+  .container { max-width: 720px; margin: 0 auto; padding: 48px 16px 0; }
+
+  /* ── Шапка ── */
+  header { text-align: center; margin-bottom: 28px; }
+  h1.brand {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(44px, 9vw, 64px);
+    font-weight: 800;
+    color: #4a3548;
+    letter-spacing: 1px;
+    line-height: 1.05;
+  }
+  h2.tagline {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 800;
+    color: #4a3548;
+    margin-top: 10px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    margin-top: 14px;
+    font-size: 17px;
+    color: #6f5a6e;
+    line-height: 1.55;
+  }
+
+  /* ── Карточка ── */
   .card {
-    background: #ffffff;
-    border-radius: 20px;
-    padding: 28px;
-    box-shadow: 0 10px 40px rgba(201, 138, 158, 0.12);
+    background: #fdf6ee;
+    border-radius: 28px;
+    padding: 26px 24px;
+    box-shadow: 0 18px 50px rgba(120, 90, 120, 0.14);
+  }
+  .field-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: #4a3548;
+    margin-bottom: 12px;
+    text-align: left;
   }
   textarea {
     width: 100%;
-    min-height: 96px;
-    padding: 14px 16px;
-    font-size: 15px;
+    min-height: 170px;
+    padding: 16px 18px;
+    font-size: 16px;
     font-family: inherit;
-    color: #4a3a3e;
-    background: #fdf3f5;
-    border: 1.5px solid #f3dbe3;
-    border-radius: 12px;
+    color: #5c4a5e;
+    background: #fffdfa;
+    border: 1.5px solid #dcc6de;
+    border-radius: 14px;
     resize: vertical;
     outline: none;
-    transition: border-color .2s;
+    transition: border-color .2s, box-shadow .2s;
   }
-  textarea:focus { border-color: #d99bb2; }
-  textarea::placeholder { color: #c4a8b1; }
+  textarea:focus { border-color: #a583a8; box-shadow: 0 0 0 3px rgba(165,131,168,.12); }
+  textarea::placeholder { color: #b7a2b4; }
 
   .btn {
     display: block;
     width: 100%;
-    margin-top: 14px;
-    padding: 15px;
-    font-size: 16px;
-    font-weight: 600;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 800;
     font-family: inherit;
     color: #fff;
-    background: linear-gradient(135deg, #d98aa6, #c26a87);
+    background: linear-gradient(180deg, #7d5e7c, #6a4d6b);
     border: none;
-    border-radius: 12px;
+    border-radius: 16px;
     cursor: pointer;
-    transition: transform .15s, box-shadow .15s;
+    letter-spacing: .3px;
+    transition: transform .15s, box-shadow .15s, background .15s;
   }
-  .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(194, 106, 135, 0.35); }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(106, 77, 107, .35); background: linear-gradient(180deg, #876785, #715471); }
   .btn:active { transform: translateY(0); }
+  .btn.main { margin-top: 18px; }
 
   .clear-btn {
-    margin-top: 10px;
-    background: #ffffff;
-    color: #c26a87;
-    border: 1.5px solid #f0cdd8;
+    margin: 12px auto 0;
+    display: block;
+    width: auto;
+    min-width: 260px;
+    padding: 11px 28px;
+    background: transparent;
+    color: #6a4d6b;
+    font-weight: 700;
+    border: 1.5px solid #c9aecb;
+    border-radius: 24px;
   }
-  .clear-btn:hover {
-    box-shadow: 0 6px 18px rgba(201, 138, 158, 0.2);
-    background: #fdf3f5;
-  }
+  .clear-btn:hover { background: rgba(122, 94, 124, .07); box-shadow: none; transform: none; }
 
+  /* ── Результаты анализа ── */
   .result { margin-top: 26px; }
   .verdict {
     text-align: center;
     font-size: 17px;
-    font-weight: 600;
-    color: #3d2b30;
+    font-weight: 800;
+    color: #4a3548;
     margin-bottom: 18px;
   }
-
   .item {
     display: flex;
     gap: 14px;
     align-items: flex-start;
     padding: 16px;
-    background: #fdf8fa;
-    border: 1px solid #f6e4ea;
+    background: #f8efe7;
+    border: 1px solid #ead9dc;
     border-radius: 14px;
     margin-bottom: 10px;
+    text-align: left;
   }
   .badge {
     flex-shrink: 0;
@@ -111,47 +174,87 @@
     justify-content: center;
     border-radius: 50%;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 800;
     color: #fff;
   }
-  .badge.good  { background: #7fc29a; }
-  .badge.mid   { background: #e0b16a; }
-  .badge.bad   { background: #d98a8a; }
-  .badge.none  { background: #d9c8cd; font-size: 11px; }
-  .item h3 { font-size: 15px; font-weight: 600; color: #3d2b30; }
-  .item .func { font-size: 12.5px; color: #c26a87; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
-  .item .note { font-size: 14px; color: #8a7178; margin-top: 5px; line-height: 1.45; }
+  .badge.good { background: #8fbf9a; }
+  .badge.mid  { background: #dfae6e; }
+  .badge.bad  { background: #d98a8a; }
+  .badge.none { background: #cbb6c4; font-size: 11px; }
+  .item h3 { font-size: 15px; font-weight: 700; color: #4a3548; }
+  .item .func { font-size: 12.5px; color: #8a6a8a; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .item .note { font-size: 14px; color: #7d6a7b; margin-top: 5px; line-height: 1.45; }
 
-  .disclaimer {
-    margin-top: 16px;
-    text-align: center;
-    font-size: 12px;
-    color: #bfa6ad;
-    line-height: 1.5;
+  /* ── Источники ── */
+  .sources {
+    margin: 26px auto 0;
+    display: table;
+    background: #e8d9ea;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-size: 14px;
+    color: #5c4a5e;
   }
+  .sources b { color: #4a3548; }
 
-  footer { text-align: center; margin-top: 30px; font-size: 12.5px; color: #bfa6ad; line-height: 1.6; }
+  /* ── Подвал ── */
+  .footer-band {
+    margin-top: 40px;
+    background: #5c4a66;
+    color: #f3ecf4;
+    padding: 30px 20px 34px;
+    text-align: center;
+  }
+  .footer-band p { max-width: 620px; margin: 0 auto; font-size: 14.5px; line-height: 1.6; }
+  .footer-band .divider {
+    width: 120px;
+    height: 1px;
+    background: rgba(255,255,255,.4);
+    margin: 18px auto;
+  }
+  .footer-band .slogan {
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+    color: #efe3f0;
+  }
 </style>
 </head>
 <body>
+<div class="bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="drop drop-1"></div>
+  <div class="drop drop-2"></div>
+  <div class="drop drop-3"></div>
+</div>
+
 <div class="container">
 
   <header>
-    <div class="logo">Анализатор</div>
-    <h1>Что внутри твоей <b>косметики</b>?</h1>
-    <p class="subtitle">Вставь состав с упаковки — я разберу каждый ингредиент<br>и оценю его безопасность по шкале от 1 до 10</p>
+    <h1 class="brand">INCI Bloom</h1>
+    <h2 class="tagline">Что внутри твоей<br>косметики?</h2>
+    <p class="subtitle">Разбирай составы, изучай ингредиенты<br>и узнавай больше о своей косметике.</p>
   </header>
 
   <div class="card">
-    <textarea id="comp" placeholder="Например: Aqua, Glycerin, Niacinamide, Phenoxyethanol, Parfum"></textarea>
-    <button class="btn" onclick="analyze()">Разобрать состав</button>
-    <button class="btn clear-btn" onclick="clearAll()">Очистить</button>
+    <p class="field-label">Состав косметического средства</p>
+    <textarea id="comp" placeholder="Вставь сюда INCI-состав..."></textarea>
+    <button class="btn main" onclick="analyze()">Разобрать состав</button>
+    <button class="btn clear-btn" onclick="clearAll()">Очистить поле ввода</button>
     <div id="result" class="result"></div>
-    <p class="disclaimer">Не является медицинской консультацией. Оценки носят справочный характер.</p>
   </div>
 
-  <footer>Исследовательский проект · Оценки основаны на базе CosIng и отчётах CIR</footer>
+  <div class="sources"><b>Источники:</b> CosIng&nbsp;·&nbsp;CIR&nbsp;·&nbsp;COSMILE Europe</div>
 
+</div>
+
+<div class="footer-band">
+  <p><b>INCI Bloom</b> — независимый исследовательский проект. Информация носит ознакомительный характер и основана на научных публикациях, экспертных оценках и открытых базах данных.</p>
+  <div class="divider"></div>
+  <p class="slogan">Твоя косметика. Твои знания. Твой выбор.</p>
 </div>
 
 <script>
