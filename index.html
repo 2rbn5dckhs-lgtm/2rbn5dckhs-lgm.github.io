@@ -19,7 +19,6 @@
     overflow-x: hidden;
   }
 
-  /* ── Декоративный фон ── */
   .bg {
     position: fixed;
     inset: 0;
@@ -56,7 +55,6 @@
 
   .container { max-width: 720px; margin: 0 auto; padding: 48px 16px 0; }
 
-  /* ── Шапка ── */
   header { text-align: center; margin-bottom: 28px; }
   h1.brand {
     font-family: 'Playfair Display', Georgia, serif;
@@ -67,4 +65,541 @@
     line-height: 1.05;
   }
   h2.tagline {
-    font-family:
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(28px, 6vw, 40px);
+    font-weight: 800;
+    color: #4a3548;
+    margin-top: 10px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    margin-top: 14px;
+    font-size: 17px;
+    color: #6f5a6e;
+    line-height: 1.55;
+  }
+
+  .card {
+    background: #fdf6ee;
+    border-radius: 28px;
+    padding: 26px 24px;
+    box-shadow: 0 18px 50px rgba(120, 90, 120, 0.14);
+  }
+  .field-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: #4a3548;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  textarea {
+    width: 100%;
+    min-height: 170px;
+    padding: 16px 18px;
+    font-size: 16px;
+    font-family: inherit;
+    color: #5c4a5e;
+    background: #fffdfa;
+    border: 1.5px solid #dcc6de;
+    border-radius: 14px;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  textarea:focus { border-color: #a583a8; box-shadow: 0 0 0 3px rgba(165,131,168,.12); }
+  textarea::placeholder { color: #b7a2b4; }
+
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 800;
+    font-family: inherit;
+    color: #fff;
+    background: linear-gradient(180deg, #7d5e7c, #6a4d6b);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    letter-spacing: .3px;
+    transition: transform .15s, box-shadow .15s, background .15s;
+  }
+  .btn:hover { transform: translateY(-1px); box-shadow: 0 10px 24px rgba(106, 77, 107, .35); background: linear-gradient(180deg, #876785, #715471); }
+  .btn:active { transform: translateY(0); }
+  .btn.main { margin-top: 18px; }
+
+  .clear-btn {
+    margin: 12px auto 0;
+    display: block;
+    width: auto;
+    min-width: 260px;
+    padding: 11px 28px;
+    background: transparent;
+    color: #6a4d6b;
+    font-weight: 700;
+    border: 1.5px solid #c9aecb;
+    border-radius: 24px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+    transition: background .15s;
+  }
+  .clear-btn:hover { background: rgba(122, 94, 124, .07); }
+
+  .result { margin-top: 26px; }
+  .verdict {
+    text-align: center;
+    font-size: 17px;
+    font-weight: 800;
+    color: #4a3548;
+    margin-bottom: 18px;
+  }
+  .item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px;
+    background: #f8efe7;
+    border: 1px solid #ead9dc;
+    border-radius: 14px;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  .badge {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .badge.good { background: #8fbf9a; }
+  .badge.mid  { background: #dfae6e; }
+  .badge.bad  { background: #d98a8a; }
+  .badge.none { background: #cbb6c4; font-size: 11px; }
+  .item h3 { font-size: 15px; font-weight: 700; color: #4a3548; }
+  .item .func { font-size: 12.5px; color: #8a6a8a; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .item .note { font-size: 14px; color: #7d6a7b; margin-top: 5px; line-height: 1.45; }
+
+  .history-card {
+    margin-top: 34px;
+    background: #fdf6ee;
+    border-radius: 28px;
+    padding: 24px;
+    box-shadow: 0 18px 50px rgba(120, 90, 120, 0.14);
+  }
+  .history-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .history-title { font-size: 17px; font-weight: 800; color: #4a3548; }
+  .history-search {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #5c4a5e;
+    background: #fffdfa;
+    border: 1.5px solid #dcc6de;
+    border-radius: 24px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .history-search:focus { border-color: #a583a8; }
+  .history-list { max-height: 420px; overflow-y: auto; }
+  .history-item {
+    padding: 14px;
+    background: #f8efe7;
+    border: 1px solid #ead9dc;
+    border-radius: 16px;
+    margin-bottom: 10px;
+  }
+  .history-item .h-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .history-item .h-text {
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+  }
+  .history-item .h-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: #4a3548;
+    word-break: break-word;
+  }
+  .history-item .h-label.empty { color: #b7a2b4; font-weight: 600; font-style: italic; }
+  .history-item .h-preview {
+    font-size: 13px;
+    color: #7d6a7b;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .history-item .h-date { font-size: 12px; color: #b7a2b4; margin-top: 4px; }
+  .label-input {
+    width: 100%;
+    margin-top: 8px;
+    padding: 8px 12px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: #5c4a5e;
+    background: #fffdfa;
+    border: 1.5px solid #dcc6de;
+    border-radius: 10px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .label-input:focus { border-color: #a583a8; }
+  .delete-btn {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 1.5px solid #e3c4c4;
+    border-radius: 50%;
+    color: #c26a6a;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .15s;
+    line-height: 1;
+  }
+  .delete-btn:hover { background: #f7e4e4; }
+  .history-empty {
+    text-align: center;
+    font-size: 14px;
+    color: #b7a2b4;
+    padding: 18px 0;
+  }
+  .history-hint { font-size: 13px; color: #9c8288; margin-bottom: 12px; line-height: 1.5; }
+
+  .sources {
+    margin: 26px auto 0;
+    display: table;
+    background: #e8d9ea;
+    border-radius: 24px;
+    padding: 10px 22px;
+    font-size: 14px;
+    color: #5c4a5e;
+  }
+  .sources b { color: #4a3548; }
+
+  .footer-band {
+    margin-top: 40px;
+    background: #5c4a66;
+    color: #f3ecf4;
+    padding: 30px 20px 34px;
+    text-align: center;
+  }
+  .footer-band p { max-width: 620px; margin: 0 auto; font-size: 14.5px; line-height: 1.6; }
+  .footer-band .divider {
+    width: 120px;
+    height: 1px;
+    background: rgba(255,255,255,.4);
+    margin: 18px auto;
+  }
+  .footer-band .slogan {
+    font-style: italic;
+    font-weight: 700;
+    font-size: 15px;
+    color: #efe3f0;
+  }
+</style>
+</head>
+<body>
+<div class="bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+  <div class="blob blob-4"></div>
+  <div class="drop drop-1"></div>
+  <div class="drop drop-2"></div>
+  <div class="drop drop-3"></div>
+</div>
+
+<div class="container">
+
+  <header>
+    <h1 class="brand">INCI Bloom</h1>
+    <h2 class="tagline">Что внутри твоей<br>косметики?</h2>
+    <p class="subtitle">Разбирай составы, изучай ингредиенты<br>и узнавай больше о своей косметике.</p>
+  </header>
+
+  <div class="card">
+    <p class="field-label">Состав косметического средства</p>
+    <textarea id="comp" placeholder="Вставь сюда INCI-состав..."></textarea>
+    <button class="btn main" onclick="analyze()">Разобрать состав</button>
+    <button class="btn clear-btn" onclick="clearAll()">Очистить поле ввода</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <div class="history-card" id="historyCard">
+    <div class="history-head">
+      <span class="history-title">Моя история разборов</span>
+      <input type="text" id="searchQuery" class="history-search" placeholder="Поиск по истории..." oninput="searchHistory()">
+    </div>
+    <p class="history-hint">Каждый разбор сохраняется здесь автоматически. Подпиши продукт своим названием — например, «Крем Nivea» — и кликни по записи, чтобы вернуть её состав в поле ввода.</p>
+    <div id="historyList" class="history-list"></div>
+    <button class="btn clear-btn" onclick="clearHistory()">Очистить историю</button>
+  </div>
+
+  <div class="sources"><b>Источники:</b> CosIng&nbsp;·&nbsp;CIR&nbsp;·&nbsp;COSMILE Europe</div>
+
+</div>
+
+<div class="footer-band">
+  <p><b>INCI Bloom</b> — независимый исследовательский проект. Информация носит ознакомительный характер и основана на научных публикациях, экспертных оценках и открытых базах данных.</p>
+  <div class="divider"></div>
+  <p class="slogan">Твоя косметика. Твои знания. Твой выбор.</p>
+</div>
+
+<script>
+// >>> НАЧАЛО СПИСКА ИНГРЕДИЕНТОВ — редактируй только эту часть <<<
+const INGREDIENTS = {
+  "aqua": {func:"Растворитель", score:10, note:"Вода — безопасная основа состава."},
+  "deionized water": {func:"Растворитель", score:10, note:"Очищенная вода — нейтральная основа состава."},
+  "glycerin": {func:"Увлажнитель", score:9, note:"Один из лучших увлажнителей, притягивает воду в кожу, подходит всем."},
+  "niacinamide": {func:"Актив (выравнивание тона, себум)", score:9, note:"Эффективен в концентрации 2–5%."},
+  "panthenol": {func:"Увлажнение, заживление", score:9, note:"Успокаивает кожу, безопасен."},
+  "sodium hyaluronate": {func:"Увлажнитель", score:9, note:"Гиалуронат натрия: удерживает влагу."},
+  "glucose": {func:"Увлажнитель", score:9, note:"Простой сахар, мягко удерживает влагу."},
+  "fructose": {func:"Увлажнитель", score:9, note:"Натуральный сахар, смягчает и удерживает влагу."},
+  "sucrose": {func:"Увлажнитель", score:9, note:"Сахароза, смягчает кожу, безопасна."},
+  "calendula officinalis flower oil": {func:"Масло календулы", score:9, note:"Снимает покраснения, успокаивает, ускоряет заживление."},
+  "azulene": {func:"Успокаивающий актив", score:9, note:"Из ромашки: снимает раздражение и покраснение."},
+  "tocopheryl acetate": {func:"Витамин Е, антиоксидант", score:9, note:"Защищает кожу от окислительного стресса."},
+  "tocopherol": {func:"Антиоксидант (витамин E)", score:8, note:"Защищает масла от окисления."},
+  "squalane": {func:"Эмолент", score:10, note:"Сквалан близок к кожному себуму, не забивает поры."},
+  "cetearyl alcohol": {func:"Эмульгатор, загуститель", score:8, note:"Жирный спирт, не сушит кожу."},
+  "glyceryl stearate": {func:"Эмульгатор", score:8, note:"Смягчает, стабилизирует текстуру."},
+  "cocamidopropyl betaine": {func:"Мягкий ПАВ", score:8, note:"Мягкое очищающее вещество."},
+  "citric acid": {func:"Регулятор кислотности", score:8, note:"В малых дозах безопасен."},
+  "caprylyl glycol": {func:"Увлажнитель, мягкий консервант", score:8, note:"Усиливает защиту от бактерий, обычно безопасен."},
+  "dianthus caryophyllus flower extract": {func:"Экстракт гвоздики", score:8, note:"Успокаивает кожу, обладает антиоксидантными свойствами."},
+  "urea": {func:"Увлажнитель, кератолитик", score:8, note:"Удерживает влагу, мягко отшелушивает ороговевшие клетки."},
+  "nasturtium officinale extract": {func:"Экстракт водяного кресса", score:8, note:"Богат антиоксидантами, защищает кожу."},
+  "hydrolyzed soy protein": {func:"Увлажнитель, укрепление барьера", score:8, note:"Соевый протеин поддерживает защитный барьер кожи."},
+  "hydrolyzed collagen": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской коллаген работает на поверхности кожи, повышает упругость."},
+  "hydrolyzed elastin": {func:"Увлажнитель, плёнкообразователь", score:7, note:"Морской эластин улучшает эластичность кожи."},
+  "hexylene glycol": {func:"Растворитель, увлажнитель", score:7, note:"Помогает компонентам проникать в кожу, обычно безопасен."},
+  "retinyl palmitate": {func:"Витамин А (ретиноид)", score:7, note:"Стимулирует обновление клеток; требует защиты от солнца."},
+  "phenoxyethanol": {func:"Консервант", score:6, note:"Разрешён в ЕС до 1%; может слегка раздражать чувствительную кожу."},
+  "dimethicone": {func:"Силикон (сглаживание)", score:6, note:"Не вреден, но может «утяжелять» кожу."},
+  "propylene glycol": {func:"Увлажнитель, проводник", score:6, note:"Обычно безопасен, но редко вызывает раздражение."},
+  "chlorphenesin": {func:"Консервант", score:6, note:"Защищает от бактерий и грибков, в редких случаях раздражает."},
+  "isopropyl myristate": {func:"Смягчитель", score:5, note:"Может способствовать закупорке пор."},
+  "methylparaben": {func:"Консервант", score:5, note:"Спорный парабен; допустим в малых дозах."},
+  "triethanolamine": {func:"Регулятор кислотности", score:5, note:"В высоких концентрациях может раздражать кожу."},
+  "parfum": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
+  "fragrance": {func:"Отдушка", score:4, note:"Частый аллерген; осторожно при чувствительной коже."},
+  "sodium laureth sulfate": {func:"ПАВ (очистка)", score:4, note:"Может пересушивать и раздражать кожу."},
+  "alcohol denat": {func:"Растворитель", score:4, note:"Спирт в начале состава сушит кожу."},
+  "sodium lauryl sulfate": {func:"ПАВ (очистка)", score:3, note:"Агрессивный сульфат: сушит и раздражает кожу."}
+};
+// >>> КОНЕЦ СПИСКА ИНГРЕДИЕНТОВ <<<
+
+// ── Безопасная работа с хранилищем (не роняет скрипт в приватном режиме) ──
+const store = {
+  read: function () {
+    try {
+      return JSON.parse(localStorage.getItem('inci_history')) || [];
+    } catch (e) {
+      return [];
+    }
+  },
+  write: function (data) {
+    try {
+      localStorage.setItem('inci_history', JSON.stringify(data));
+    } catch (e) {
+      console.warn('Не удалось сохранить историю:', e);
+    }
+  }
+};
+
+// Имя historyData, чтобы не пересекаться со встроенным window.history
+let historyData = store.read();
+
+function saveHistory() {
+  store.write(historyData);
+}
+
+function formatDate(ts) {
+  return new Date(ts).toLocaleString('ru-RU', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function addToHistory(text) {
+  const existing = historyData.findIndex(function (e) { return e.query === text; });
+  if (existing !== -1) {
+    const entry = historyData.splice(existing, 1)[0];
+    entry.date = Date.now();
+    historyData.unshift(entry);
+  } else {
+    historyData.unshift({ query: text, label: '', date: Date.now() });
+  }
+  saveHistory();
+  displayHistory();
+}
+
+function displayHistory(items) {
+  const historyList = document.getElementById('historyList');
+  const list = (items !== undefined && items !== null) ? items : historyData;
+  historyList.innerHTML = '';
+
+  if (!list.length) {
+    historyList.innerHTML = historyData.length
+      ? '<div class="history-empty">Ничего не найдено по этому запросу.</div>'
+      : '<div class="history-empty">Пока пусто. Разбери первый состав — он появится здесь.</div>';
+    return;
+  }
+
+  list.forEach(function (entry) {
+    const index = historyData.indexOf(entry);
+    const newItem = document.createElement('div');
+    newItem.className = 'history-item';
+    newItem.innerHTML =
+      '<div class="h-row">' +
+        '<div class="h-text" onclick="loadFromHistory(' + index + ')">' +
+          '<div class="h-label ' + (entry.label ? '' : 'empty') + '">' + escapeHtml(entry.label || 'Без названия') + '</div>' +
+          '<div class="h-preview">' + escapeHtml(entry.query) + '</div>' +
+          '<div class="h-date">' + formatDate(entry.date) + '</div>' +
+        '</div>' +
+        '<button class="delete-btn" title="Удалить запись" onclick="removeHistoryEntry(' + index + ')">&times;</button>' +
+      '</div>' +
+      '<input type="text" class="label-input" placeholder="Подпиши продукт: например, «Крем Nivea»"' +
+        ' value="' + escapeHtml(entry.label) + '"' +
+        ' oninput="updateLabel(' + index + ', this.value)">';
+    historyList.appendChild(newItem);
+  });
+}
+
+function updateLabel(index, value) {
+  if (historyData[index]) {
+    historyData[index].label = value.trim();
+    saveHistory();
+  }
+}
+
+function loadFromHistory(index) {
+  if (historyData[index]) {
+    document.getElementById('comp').value = historyData[index].query;
+    analyze(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+}
+
+function removeHistoryEntry(index) {
+  historyData.splice(index, 1);
+  saveHistory();
+  // Однократная перерисовка: если активен поиск — показываем результат поиска, иначе всю историю
+  const q = document.getElementById('searchQuery').value.trim();
+  if (q) {
+    searchHistory();
+  } else {
+    displayHistory();
+  }
+}
+
+function searchHistory() {
+  const q = document.getElementById('searchQuery').value.trim().toLowerCase();
+  if (!q) {
+    displayHistory();
+    return;
+  }
+  const results = historyData.filter(function (e) {
+    return e.query.toLowerCase().indexOf(q) !== -1 ||
+           (e.label || '').toLowerCase().indexOf(q) !== -1;
+  });
+  displayHistory(results);
+}
+
+function clearHistory() {
+  if (!historyData.length) return;
+  if (confirm('Удалить всю историю разборов?')) {
+    historyData = [];
+    saveHistory();
+    displayHistory();
+  }
+}
+
+function analyze(save) {
+  if (save === undefined) save = true;
+  const raw = document.getElementById('comp').value.toLowerCase();
+  const tokens = raw.split(/[,;]+|\(/).map(function (t) {
+    return t.replace(/[).\d%]+/g, '').trim();
+  }).filter(function (t) { return t.length > 1; });
+  let cards = '', found = 0, sum = 0;
+
+  tokens.forEach(function (token) {
+    let hit = null;
+    for (const key in INGREDIENTS) {
+      if (token.indexOf(key) !== -1 || key.indexOf(token) !== -1) { hit = [key, INGREDIENTS[key]]; break; }
+    }
+    if (hit) {
+      const d = hit[1];
+      found++;
+      sum += d.score;
+      const cls = d.score >= 8 ? 'good' : d.score >= 5 ? 'mid' : 'bad';
+      cards += '<div class="item">' +
+        '<div class="badge ' + cls + '">' + d.score + '</div>' +
+        '<div>' +
+          '<h3>' + escapeHtml(token) + '</h3>' +
+          '<div class="func">' + escapeHtml(d.func) + '</div>' +
+          '<div class="note">' + escapeHtml(d.note) + '</div>' +
+        '</div>' +
+      '</div>';
+    } else {
+      cards += '<div class="item">' +
+        '<div class="badge none">?</div>' +
+        '<div>' +
+          '<h3>' + escapeHtml(token) + '</h3>' +
+          '<div class="func">нет в базе</div>' +
+          '<div class="note">Этот ингредиент пока не добавлен в базу проекта.</div>' +
+        '</div>' +
+      '</div>';
+    }
+  });
+
+  const verdict = found
+    ? '<p class="verdict">Средняя оценка состава: ' + (sum / found).toFixed(1) + ' / 10</p>'
+    : '<p class="verdict">Ничего не распознано. Введите состав через запятую.</p>';
+
+  document.getElementById('result').innerHTML = verdict + cards;
+
+  if (save && raw.trim()) addToHistory(raw.trim());
+}
+
+function clearAll() {
+  document.getElementById('comp').value = '';
+  document.getElementById('result').innerHTML = '';
+}
+
+displayHistory();
+</script>
+
+</body>
+</html>
